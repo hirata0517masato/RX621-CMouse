@@ -393,7 +393,7 @@ void Smotor(int M,char w_flag){
 		}
 	    }else{//高速
 		if((get_encoder_L() > 10 || get_encoder_R() > 10) && abs(GyroSum_get()) < 1000){
-		    if( get_IR(IR_L) < 90 &&  get_IR(IR_FL) > 15  /*&&  get_IR(IR_F) < 15*/  && get_IR(IR_FR) < 5 &&  get_IR(IR_R) < 90){//左前のみ
+		    if( get_IR(IR_L) < 50 &&  get_IR(IR_FL) > 15  /*&&  get_IR(IR_F) < 15*/  && get_IR(IR_FR) < 5 &&  get_IR(IR_R) < 50){//左前のみ
 			cnt3++;
 			if(cnt3 > 0){
 			    cnt3 = 0;
@@ -413,7 +413,7 @@ void Smotor(int M,char w_flag){
 			}	
 		    }else cnt3 = 0;
 					
-		    if( get_IR(IR_L) < 90 &&  get_IR(IR_FL) < 5 /* &&  get_IR(IR_F) < 15 */ && get_IR(IR_FR) > 15 &&  get_IR(IR_R) < 90){//右前のみ
+		    if( get_IR(IR_L) < 50 &&  get_IR(IR_FL) < 5 /* &&  get_IR(IR_F) < 15 */ && get_IR(IR_FR) > 15 &&  get_IR(IR_R) < 50){//右前のみ
 			cnt4++;
 			if(cnt4 > 0){
 			    cnt4 = 0;
@@ -511,15 +511,15 @@ void Smotor(int M,char w_flag){
 		}
 	    }else{//高速
 	    	if(get_encoder_L() > 10 && get_encoder_R() > 10){
-			ir_core = 10; // 25  //左右の差の許容範囲
+			ir_core = 1; // 25  //左右の差の許容範囲
 				
-			kp = 0.2; 
+			kp = 0.1; 
 			kd = 8.0;
 			
 			//kp = 0.05; //斜めメイン用
 			//kd = 15.0; //斜めメイン用
 		}else{
-			ir_core = 15; // 25  //左右の差の許容範囲
+			ir_core = 5; // 25  //左右の差の許容範囲
 			
 			kp = 0.2; 
 			kd = 8.0;
@@ -604,8 +604,12 @@ void Smotor(int M,char w_flag){
 			    
 			 }else if(get_IR(IR_L) > 30 && get_IR(IR_R) < 40){// && abs(get_IR(IR_L) - ir_wall) > ir_core/2){//左だけ壁がある
 			    if(abs(get_IR(IR_L) - ir_wall) > ir_core/2) {// 左右の差が小さきすぎない
-						
-				ir_sa =  (get_IR(IR_L) - ir_wall) * 2 ;
+					
+			    	if((get_IR(IR_L) - ir_wall) > 0){
+					ir_sa =  (get_IR(IR_L) - ir_wall) * 1 ;//近い
+				}else{
+					ir_sa =  (get_IR(IR_L) - ir_wall) * 3 ;//遠い
+				}
 					
 				motor_pid_flag = 1;
 			    }
@@ -613,7 +617,11 @@ void Smotor(int M,char w_flag){
 			 }else if(get_IR(IR_L) < 40 && get_IR(IR_R) > 30){// && abs(ir_wall - get_IR(IR_R)) > ir_core/2 ){//右だけ壁がある
 			    if(abs(ir_wall - get_IR(IR_R)) > ir_core/2 ){//左右の差が小さきすぎない
 					
-				ir_sa =  (ir_wall - get_IR(IR_R)) * 2 ;
+			    	if( (ir_wall - get_IR(IR_R)) < 0){
+					ir_sa =  (ir_wall - get_IR(IR_R)) * 1 ;//近い
+				}else{
+					ir_sa =  (ir_wall - get_IR(IR_R)) * 3 ;//遠い
+				}
 				    
 				 motor_pid_flag = 1;
 				
@@ -1575,7 +1583,7 @@ void ETmotorBIG(long long A, long long E, char non_stop){
 //    GyroSum_reset();
     //Encoder_reset();
 	
-    int M_kabe = 18;//18
+    int M_kabe = 15;//18
     int M 		= 30;//33
 
     

@@ -2927,7 +2927,7 @@ void S_run_kabe_naname2(int powor, char flag, int LR, int v2_flag){//•ÇØ‚ê‚Ü‚Å‘
     		ESmotor(300,powor,true,false);// 200
 	}*/
 	
-	ESmotor(190,powor,true,false);//140
+	ESmotor(140,powor,true,false);//140 190
 	
     }else if(v2_flag == 3){//‚Qƒ}ƒXˆÈã‚ÌVƒ^[ƒ“ŠJn
     	ESmotor(290,powor,true,false);//220
@@ -7603,7 +7603,7 @@ void run_shortest_path_fin(	char naname){
  			  350,350, 350,350, 350,350, 350,350, 350,350, 350,350, 350,350};//path_num‚²‚Æ‚É‹——£•â³‚·‚é
 */
     int path_hosei[31] = {0,
- 			      0,0, 0,0, 0,0, 0,0, 0,0, 0,0, 0,0, 0,100, 
+ 			      0,0, 100,100, 100,100, 100,100, 100,100, 100,100, 100,100, 100,100, 
  			      100,100, 100,100, 100,100, 100,100, 100,100, 200,200, 200,200};//path_num‚²‚Æ‚É‹——£•â³‚·‚é
 
     int kabegire_tuika = 0;//h1 / 4;//’¼ü@•ÇØ‚êŠm”F‚Ì‹——£‚ğ•â³‚·‚é@‚O‚Ì‚Æ‚«‚Í”¼ƒ}ƒX@{‚Å‹——£‚ª’Z‚­‚È‚é
@@ -7612,7 +7612,7 @@ void run_shortest_path_fin(	char naname){
     int run_speed_naname = 80;//60
     
     int enc_limit_kabe 	   	  = 60; //0‚Ìê‡‚Í§ŒÀ‚È‚µ ¬‹È‚°‘O‚Ì•ÇØ‚ê
-    int enc_limit_kabe_BIG 	  = 90; //0‚Ìê‡‚Í§ŒÀ‚È‚µ ‘å‹È‚°‘O‚Ì•ÇØ‚ê
+    int enc_limit_kabe_BIG 	  = 80; //0‚Ìê‡‚Í§ŒÀ‚È‚µ ‘å‹È‚°‘O‚Ì•ÇØ‚ê
     int enc_limit_kabe_BIG_U 	  = 80; //0‚Ìê‡‚Í§ŒÀ‚È‚µ Uƒ^[ƒ“‘O‚Ì•ÇØ‚ê
     int enc_limit_kabe_BIG_naname = 80; //0‚Ìê‡‚Í§ŒÀ‚È‚µ ’¼ü‚©‚çÎ‚ßi“ü‚Ì•ÇØ‚ê
     int enc_limit_kabe_naname     = 70; //0‚Ìê‡‚Í§ŒÀ‚È‚µ Î‚ß’†‚Ìo‚é‚Æ‚«•ÇØ‚ê
@@ -7825,7 +7825,7 @@ void run_shortest_path_fin(	char naname){
           	if(path_num > 0){
 		
 		    if(comand_old == 12 || comand_old == -12){//‘O‰ñ‚ª‘å‹È‚¾‚Á‚½‚ç
-		    	  path_add = h1;// * 2/3; 
+		    	  path_add = h1 + h1/2;// * 2/3; 
 			  
 		    }else if(comand_old == 13 || comand_old == -13){//‘O‰ñ‚ªÎ‚ßI‚í‚è‚¾‚Á‚½‚ç
 			 // path_add = - (h1) /2 ;//70;  
@@ -7859,12 +7859,14 @@ void run_shortest_path_fin(	char naname){
 		
 		
 		//if((get_IR(IR_R) > 20 && get_IR(IR_R) < 70 ) || (get_IR(IR_L) > 20 && get_IR(IR_L) < 70 ) || get_IR(IR_L) > 250 || get_IR(IR_R) > 250 || ((comand_old == 13 || comand_old == -13) && path_num < 2)){
-    		if((get_IR(IR_R) > 20 && get_IR(IR_R) < 50 ) || (get_IR(IR_L) > 20 && get_IR(IR_L) < 50 ) || (get_IR(IR_L) > 270) || (get_IR(IR_R) > 270) ){
-    			
-			if(queue_next(1) == -12 || queue_next(1) == 12){//Ÿ‚Í‘å‹È—\’è
+    		
+		if(queue_next(1) == -12 || queue_next(1) == 12){//Ÿ‚Í‘å‹È—\’è
+			//‰è‚Å‘å‹È‚Í–³‚µ
+			if((first_flag == 0) || (get_IR(IR_R) > 20 && get_IR(IR_R) < 50 ) || (get_IR(IR_L) > 20 && get_IR(IR_L) < 50 ) || (get_IR(IR_L) > 270) || (get_IR(IR_R) > 270) ){
+			
     				BIG_NG_flag = 1;//‚¸‚ê‚ª‘å‚«‚¢‚Ì‚Å‘å‹È‹Ö~
-					
-				ESmotor(h1,40,true,true);//‹——£AƒXƒs[ƒh
+				
+				if(first_flag != 0)ESmotor(h1,40,true,true);//‹——£AƒXƒs[ƒh
 			}
     		}
 		
