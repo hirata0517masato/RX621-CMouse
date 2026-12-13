@@ -1,4 +1,4 @@
-Renesas Optimizing Linker (W3.05.00 )             12-Dec-2026 16:39:06
+Renesas Optimizing Linker (W3.05.00 )             13-Dec-2026 20:08:55
 
 *** Options ***
 
@@ -77,13 +77,13 @@ D_2
 D
                                   fff831d0  fff83643       474   4
 P
-                                  fff83644  fff98953     15310   1
+                                  fff83644  fff98954     15311   1
 PIntPRG
-                                  fff98954  fff98a99       146   1
+                                  fff98955  fff98a9a       146   1
 W_1
-                                  fff98a9a  fff98a9a         0   1
+                                  fff98a9b  fff98a9b         0   1
 W_2
-                                  fff98a9a  fff98b01        68   2
+                                  fff98a9c  fff98b03        68   2
 W
                                   fff98b04  fff98b04         0   4
 L

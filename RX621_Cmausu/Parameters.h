@@ -96,7 +96,7 @@
 #define cost_centor_wall   10 //直線用の重み
 #define cost_wall_wall     14 //斜め用の重み
 #define r_cost_diijkstra   40		//迷路の重み　90度回転の場合
-#define r45_cost_diijkstra 10		//迷路の重み　45度回転の場合
+#define r45_cost_diijkstra 20		//迷路の重み　45度回転の場合
     
 
 //前壁補正のパラメータ
