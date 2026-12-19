@@ -658,7 +658,7 @@ void shortest_path_search_dijkstra(){
 			   //マスの中央と壁
 			   if(  ((maze_w[i][j] & (1 << (k+4))) != 0) && ((maze_w[i][j] & (1 << k)) == 0)) {//壁が無ければマスの中央とつながってる 確定壁のみ
 				   add_edge(get_node_num(j,i,k), node_num_centor, cost_centor_wall );
-				   
+
 				   //printf2("x=%d y=%d a=%d\n",j,i,k);
 				   //斜めの壁と壁
 				   if(((maze_w[i][j] & (1 << (((k+1)%4)+4) )) != 0) && ((maze_w[i][j] & (1 << ((k+1)%4))) == 0)){ //確定壁

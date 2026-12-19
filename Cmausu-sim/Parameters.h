@@ -13,9 +13,9 @@
 //↑変更しないこと
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-#define Goal_x  7
-#define Goal_y  7
-#define Goal_angle 0 //ゴールした直後の向き スタートの向きが1
+#define Goal_x  8
+#define Goal_y  8
+#define Goal_angle 2 //ゴールした直後の向き スタートの向きが1
 
 //最短走行後、取り上げやすい位置に移動　固定値版 //コメントアウトすると範囲指定版に切り替わる
 //#define Pickup_x  0	
@@ -95,8 +95,8 @@
 //ダイクストラ用
 #define cost_centor_wall   10 //直線用の重み
 #define cost_wall_wall     14 //斜め用の重み
-#define r_cost_diijkstra   40		//迷路の重み　90度回転の場合
-#define r45_cost_diijkstra 10		//迷路の重み　45度回転の場合
+#define r_cost_diijkstra   40		//迷路の重み　90度回転の場合 40 60
+#define r45_cost_diijkstra 20		//迷路の重み　45度回転の場合 10 30 /////////////これを更新する
     
 
 //前壁補正のパラメータ

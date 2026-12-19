@@ -3,11 +3,11 @@
 #include "Parameters.h"
 
 #define MAX_V 810     //16x16x3 + 16 + 16
-#define MAX_E 4096  // 16x16x8 x2 �����O���t�Ȃ̂�2�{�̃G�b�W�����m��
+#define MAX_E 4096  // 16x16x8 x2 ?????O???t????2?{??G?b?W?????m??
 #define DIST_MAX 9999
 
 
-// �O���[�o���ϐ��i�������m�ہj
+// ?O???[?o??????i???????m??j
 Edge edges[MAX_E];
 int head[MAX_V];
 int edge_idx;
@@ -16,7 +16,7 @@ HeapNode heap[MAX_E];
 short dist[MAX_V];
 int prev[MAX_V];
 
-// --- ������ ---
+// --- ?????? ---
 void init_dijkstra() {
     for (int i = 0; i < MAX_V; i++) {
         head[i] = -1;
@@ -26,7 +26,7 @@ void init_dijkstra() {
     edge_idx = 0;
 }
 
-// --- �ӂ̒ǉ��i�����j---
+// --- ??????i?????j---
 void add_edge(short from, short to, short cost) {
     edges[edge_idx] = (Edge){to, cost, head[from]};
     head[from] = edge_idx++;
@@ -34,7 +34,7 @@ void add_edge(short from, short to, short cost) {
     head[to] = edge_idx++;
 }
 
-// --- �q�[�v���� ---
+// --- ?q?[?v???? ---
 void push(HeapNode heap[], int* size, HeapNode node) {
     int i = (*size)++;
     while (i > 0) {
@@ -63,7 +63,7 @@ HeapNode pop(HeapNode heap[], int* size) {
     return top;
 }
 
-// --- �_�C�N�X�g�� ---
+// --- ?_?C?N?X?g?? ---
 void run_dijkstra(short start) {
 
     int size = 0;
@@ -142,7 +142,7 @@ short get_dist(short v){
     return dist[v];
 }
 
-// --- �o�H�����i�t���ŕ\���j---
+// --- ?o?H?????i?t????\???j---
 void print_path(int to) {
     if (to == -1) return;
     print_path(prev[to]);
